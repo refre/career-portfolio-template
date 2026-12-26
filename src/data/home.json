@@ -4,7 +4,7 @@
   "intro": "I'm an engineer who turns complex ideas into performant, user-friendly applications. I have a passion for building digital products, and a drive for creating efficient, high-impact solutions.",
   "introHtml": "A brief, compelling introduction about who you are and what you do. Mention your core <span class='text-white font-bold'>philosophy</span>, your passion for building digital products, and your drive for creating <span class='text-white font-bold'>efficient</span>, <span class='text-white font-bold'>high-impact</span> solutions.",
   "webpageTitle": "Johnny Kamnang - Software Engineer",
-  "resumeUrl": "https://example-files.online-convert.com/document/pdf/example.pdf",
+  "resumeUrl": "/johnny-cv.pdf",
 
   "_comment": "Add your social links below. Leave the 'url' empty to hide the icon. Set 'showInContact' to true or false to control if it appears in the Contact section.",
   "socials": [
@@ -34,7 +34,7 @@
     },
     {
       "name": "Email",
-      "url": "mailto:johkamnang@yahoo.fr",
+      "url": "mailto:refre07usa@gmail.com",
       "icon": "mdi:email",
       "showInContact": true
     },
