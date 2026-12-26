@@ -4,9 +4,18 @@ import { SITE_CONFIG } from '../config.ts';
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const defaultDescription =
+  "Senior .NET and Blazor developer in Brussels (freelance). Business applications for public institutions and energy companies: WPF to Blazor, Keycloak, Azure.";
+const { title, description = defaultDescription } = Astro.props;
+
+// URLs absolues pour Open Graph (site défini dans astro.config.mjs)
+const siteUrl = Astro.site ?? new URL('https://www.refre.be');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const imageUrl = new URL('/og-image.png', siteUrl).href;
+const imageAlt = 'Johnny Kamnang, senior .NET and Blazor developer in Brussels';
 
 const baseTheme = SITE_CONFIG.baseTheme;
 const defaultTheme = `${baseTheme}-dark`;
@@ -19,6 +28,26 @@ const defaultTheme = `${baseTheme}-dark`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.ico" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph (LinkedIn, Facebook, WhatsApp...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Johnny Kamnang" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- THEME TOGGLE SCRIPT -->
     <script is:inline define:vars={{ baseTheme, defaultTheme }}>
