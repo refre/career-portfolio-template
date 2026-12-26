@@ -1,7 +1,7 @@
 {
   "name": "Johnny Kamnang",
   "photoUrl": "favicon.svg",
-  "intro": "I'm an engineer who turns complex ideas into performant, user-friendly applications. I have a passion for building digital products, and a drive for creating efficient, high-impact solutions.",
+  "intro": "Senior .NET and Blazor developer based in Brussels. I build and modernize business applications for public institutions and energy companies, from WPF migrations to Blazor, Keycloak and Azure.",
   "introHtml": "A brief, compelling introduction about who you are and what you do. Mention your core <span class='text-white font-bold'>philosophy</span>, your passion for building digital products, and your drive for creating <span class='text-white font-bold'>efficient</span>, <span class='text-white font-bold'>high-impact</span> solutions.",
   "webpageTitle": "Johnny Kamnang - Software Engineer",
   "resumeUrl": "/johnny-cv.pdf",
