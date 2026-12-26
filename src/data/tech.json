@@ -13,8 +13,8 @@
         { "name": "Astro", "level": 2, "icon": "skill-icons:astro" },
         { "name": "HTML", "level": 2, "icon": "skill-icons:html" },
         { "name": "CSS", "level": 2, "icon": "skill-icons:css" },
-        { "name": "bootstrap", "level": 2, "icon": "skill-icons:bootstrap" },
-        { "name": "blazor", "level": 3, "icon": "skill-icons:visualstudio-dark" }
+        { "name": "Bootstrap", "level": 2, "icon": "skill-icons:bootstrap" },
+        { "name": "Blazor", "level": 3, "icon": "skill-icons:visualstudio-dark" }
       ]
     },
     {

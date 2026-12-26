@@ -1,7 +1,7 @@
 [
   {
     "title": "Awesome Website",
-    "description": "A high-performance, SEO-optimized web application to showcase compagnies.",
+    "description": "A high-performance, SEO-optimized web application to showcase companies.",
     "images": ["couldpix.png", "daedalus.png","sdtech.png","tshouly.png"],
     "tech": ["HTML", "JavaScript", "CSS", "PHP", "MySQL"],
     "platforms": ["web"],

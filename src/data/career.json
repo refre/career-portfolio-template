@@ -29,14 +29,14 @@
     "period": "Jan 2022 - Dec 2022",
     "type": "Full time freelance",
     "description": "GreenTracking platform for renewable energy certificate management, partnering with program management to define product roadmap",
-    "skills": ["C#", ".NET", "Blazor", "EF Core", "SQL Server", "NSwagger", "HighCharts", "Hangfire", "RabbitMQ"]
+    "skills": ["C#", ".NET", "Blazor", "EF Core", "SQL Server", "NSwag", "HighCharts", "Hangfire", "RabbitMQ"]
   },
   {
     "company": "INASTI",
     "role": "Senior Software Developer / Project leader",
     "period": "May 2021 - Dec 2021",
     "type": "Full time freelance",
-    "description": "Governmental software that manages freelance career,Lead the software team to improve software quality and delivery, collaborating with stakeholders to define requirements and ensure timely delivery of high-quality software solutions.",
+    "description": "Governmental software that manages freelance careers. Led the software team to improve software quality and delivery, collaborating with stakeholders to define requirements and ensure timely delivery of high-quality software solutions.",
     "skills": ["C#", "WPF", "WCF", "SQL Server", "Oracle", "NServiceBus", "CI/CD", "SonarQube"]
   },
   {
@@ -58,10 +58,10 @@
   {
     "company": "GE Healthcare Belgium",
     "role": "Software engineer / Project leader",
-    "period": "Previous to 2011",
+    "period": "Before 2011",
     "type": "Full time employee",
-    "description": "Development of UI and communication to a synthsizer for medical devices, collaborating with cross-functional teams to define requirements and ensure timely delivery of high-quality software solutions.",
-    "skills": ["C#", ".NET", "Ansi C", "List&Label", "T-SQL", "SQL Server", "WPF", "ADO.NET", "Janus Gridex", "Style XP", "UML", "GAMP", "SQL Server Reporting Services"]
+    "description": "Development of UI and communication to a synthesizer for medical devices, collaborating with cross-functional teams to define requirements and ensure timely delivery of high-quality software solutions.",
+    "skills": ["C#", ".NET", "ANSI C", "List&Label", "T-SQL", "SQL Server", "WPF", "ADO.NET", "Janus Gridex", "Style XP", "UML", "GAMP", "SQL Server Reporting Services"]
   },
   {
     "company": "Ciena",
