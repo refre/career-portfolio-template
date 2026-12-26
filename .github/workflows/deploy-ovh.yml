@@ -1,0 +1,58 @@
+name: Deploy to OVH
+
+# Déploiement MANUEL pour l'instant (Actions > Deploy to OVH > Run workflow).
+# Par défaut c'est un essai à blanc : rien n'est envoyé, le journal liste
+# seulement ce qui serait transféré.
+#
+# Pour activer le déploiement automatique, une fois le contenu du site à jour,
+# décommenter les deux lignes "push" ci-dessous.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Essai à blanc (aucun fichier envoyé)"
+        type: boolean
+        default: true
+  # push:
+  #   branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Refuser un déploiement avec du PHP ou sans page d'accueil
+        run: |
+          test -f dist/index.html
+          if find dist -iname '*.php' | grep -q .; then
+            echo "::error::Des fichiers PHP sont présents dans dist/"
+            exit 1
+          fi
+      - name: Envoyer sur OVH
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.OVH_FTP_SERVER }}
+          username: ${{ secrets.OVH_FTP_USER }}
+          password: ${{ secrets.OVH_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          server-dir: ${{ vars.OVH_FTP_DIR || './www/' }}
+          # Envoie seulement ce qui a changé. Ne supprime rien sur le serveur.
+          dry-run: ${{ github.event_name != 'workflow_dispatch' && 'false' || inputs.dry_run }}
+          log-level: standard
