@@ -1,0 +1,17 @@
+# Une seule adresse officielle : https://www.refre.be
+# Redirections temporaires (302) le temps de tester sur OVH.
+# Après vérification, remplacer R=302 par R=301 (permanent).
+
+RewriteEngine On
+
+# 1) refre.be (sans www), en http ou https -> https://www.refre.be
+RewriteCond %{HTTP_HOST} ^refre\.be$ [NC]
+RewriteRule ^(.*)$ https://www.refre.be/$1 [R=302,L]
+
+# 2) www.refre.be en http -> https
+#    Les trois conditions évitent une boucle si le serveur masque le HTTPS.
+RewriteCond %{HTTP_HOST} ^www\.refre\.be$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{SERVER_PORT} !^443$
+RewriteRule ^(.*)$ https://www.refre.be/$1 [R=302,L]
