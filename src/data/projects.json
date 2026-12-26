@@ -10,7 +10,7 @@
   },
   {
     "title": "Mobile App",
-    "description": "A high-performance mobile application built with modern frameworks.",
+    "description": "Music quiz apps on Android, iOS and Windows. 100,000+ downloads.",
     "images": ["musicboss-africa.png", "musicboss-francais.png","musicboss-mjj.png"],
     "tech": ["Xamarin", "Windows Phone", "REST API"],
     "platforms": ["apple-ios", "android"],
