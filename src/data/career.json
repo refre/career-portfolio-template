@@ -12,8 +12,8 @@
     "role": "Senior Software Developer / Project leader",
     "period": "Jan 2024 - Dec 2024",
     "type": "Full time freelance",
-    "description": "Led company-wide digital transformation initiative, overseeing the development and implementation of a comprehensive software solution to enhance operational efficiency and customer experience. Collaborated with cross-functional teams to define project scope, set milestones, and ensure timely delivery of high-quality software products.",
-    "skills": ["C#", ".NET", "Blazor", "WebAPI", "Azure", "SQL Server", "Entity Framework", "ActiveMQ", "Hangfire", "Docker", "Kubernetes", "ArgoCD", "SonarQube", "Clean Architecture"]
+    "description": "Modernized ISTA's web portal: moved authentication and user registration to Keycloak, rebuilt the portal in Blazor with Clean Architecture on .NET 8, and migrated the CI/CD pipelines from Azure DevOps to GitLab, ArgoCD, JFrog and SonarQube on Kubernetes.",
+    "skills": ["C#", ".NET 8", "Blazor", "Keycloak", "xUnit", "Telerik", "Azure", "Docker", "Kubernetes", "GitLab", "ArgoCD", "JFrog", "SonarQube", "Hangfire", "Clean Architecture"]
   },
   {
     "company": "INAMI",
@@ -52,8 +52,8 @@
     "role": "Senior Software Developer / Project leader",
     "period": "Nov 2011 - Aug 2020",
     "type": "Full time employee",
-    "description": "Led company-wide digital transformation initiative, overseeing the development and implementation of a comprehensive software solution to enhance operational efficiency and customer experience. Collaborated with cross-functional teams to define project scope, set milestones, and ensure timely delivery of high-quality software products.",
-    "skills": ["C#", ".NET", "Blazor", "WebAPI", "Azure", "SQL Server", "Entity Framework", "ActiveMQ", "Hangfire", "Docker", "Kubernetes", "ArgoCD", "SonarQube", "Clean Architecture"]
+    "description": "Built and ran software for ISTA Belgium's metering and billing: the automatic meter management (AMM) platform for radio-read water and heat cost meters, live in 8 months against about 2 years in other countries; EDI invoicing through Web API and files; the ERP-to-PDA integration for field technicians, which I managed end to end; and the migration of the legacy ERP to the group's SAP-based solution.",
+    "skills": ["C#", ".NET", "WCF", "Web API", "ASP.NET Core", "WPF", "SQL Server", "Oracle", "T-SQL", "PL/SQL", "Entity Framework", "ActiveMQ"]
   },
   {
     "company": "GE Healthcare Belgium",
