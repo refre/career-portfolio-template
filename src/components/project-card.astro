@@ -70,6 +70,8 @@ const isExternalLink = project.link?.startsWith('http') || project.link?.startsW
     sliders.forEach(slider => {
       const images = slider.querySelectorAll('img');
       if (images.length <= 1) return;
+      // Pas de diaporama automatique si le visiteur a demandé de réduire les animations
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       let currentIndex = 0;
       setInterval(() => {

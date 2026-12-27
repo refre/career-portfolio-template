@@ -166,3 +166,17 @@
 [data-theme$="-light"] .logo-circle {
   background-color: var(--color-accent);
 }
+
+/* Visiteurs ayant demandé de réduire les animations (réglage du système) :
+   plus de mouvement, le contenu apparaît directement dans son état final. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

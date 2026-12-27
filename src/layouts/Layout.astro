@@ -139,7 +139,10 @@ const defaultTheme = `${baseTheme}-dark`;
       }
 
 
-      if (window.innerWidth > 768) {
+      // Visiteur ayant demandé de réduire les animations (réglage du système)
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (window.innerWidth > 768 && !reduceMotion) {
         // one letter every 250ms
         setInterval(createLetter, 250);
       } else {
@@ -217,6 +220,10 @@ const defaultTheme = `${baseTheme}-dark`;
       // });
 
       toTopBtn?.addEventListener('click', () => {
+      if (reduceMotion) {
+        window.scrollTo(0, 0);
+        return;
+      }
       arrowIcon?.classList.add('launching');
 
       const startPosition = window.scrollY;
