@@ -13,7 +13,7 @@ const en = {
     switchLanguageLabel: 'Voir ce site en français',
   },
   nav: { home: 'Home', career: 'Career', projects: 'Projects', tech: 'Tech', contact: 'Contact', blog: 'Blog', mobile: 'Mobile', website: 'Website' },
-  home: { hello: "Hello, I'm", resume: 'View Resume', resumeHint: 'Downloads PDF file' },
+  home: { hello: "Hello, I'm", resume: 'View Resume', resumeHint: 'Opens the PDF on Google Drive' },
   career: { title: 'Career', subtitle: 'A brief overview of my career' },
   projects: {
     title: 'Featured Projects',
@@ -142,7 +142,7 @@ const fr: typeof en = {
     switchLanguageLabel: 'View this site in English',
   },
   nav: { home: 'Accueil', career: 'Parcours', projects: 'Projets', tech: 'Tech', contact: 'Contact', blog: 'Blog', mobile: 'Mobile', website: 'Sites web' },
-  home: { hello: 'Bonjour, je suis', resume: 'Voir le CV', resumeHint: 'Télécharge un fichier PDF' },
+  home: { hello: 'Bonjour, je suis', resume: 'Voir le CV', resumeHint: 'Ouvre le PDF sur Google Drive' },
   career: { title: 'Parcours', subtitle: 'Un aperçu de mon parcours professionnel' },
   projects: {
     title: 'Projets à la une',
