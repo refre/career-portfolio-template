@@ -25,3 +25,5 @@ Au début d'Internet pour le grand public, il y avait aussi des sceptiques, ceux
 Le plus important est de pouvoir comprendre le fonctionnement de l'IA afin de créer par la suite des stratégies constructives pour l'intégrer dans les entreprises.
 
 La question n'est plus *si* l'IA va transformer votre secteur, mais *quand* — et si vous serez prêt.
+
+*Cet article a aussi été publié sur [LinkedIn](https://lnkd.in/p/e88NXKhd).*
