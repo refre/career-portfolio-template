@@ -39,7 +39,7 @@ const en = {
   mobile: {
     metaTitle: 'Mobile Project - Johnny Kamnang',
     metaDescription:
-      'Music quiz apps for Android, iOS and Windows built with Xamarin, with more than 100,000 downloads in total.',
+      'Music quiz apps for Android, iOS and Windows built with Xamarin, with more than 150,000 downloads in total across 3 platforms.',
     badge: 'Mobile Application',
     title: 'Mobile App',
     intro:
@@ -49,7 +49,7 @@ const en = {
     stack: 'Stack',
     stackValue: 'Xamarin, MAUI, REST API',
     downloads: 'Downloads',
-    downloadsValue: '100,000+ in total across my quiz apps',
+    downloadsValue: '150,000+ in total across 3 platforms',
     challenge:
       'The project centers on turning a compact mobile flow into something dependable: quick loading, readable information hierarchy, and touch-friendly actions across device sizes.',
     result:
@@ -168,7 +168,7 @@ const fr: typeof en = {
   mobile: {
     metaTitle: 'Projet mobile - Johnny Kamnang',
     metaDescription:
-      'Applications de quiz musical pour Android, iOS et Windows, développées avec Xamarin, avec plus de 100 000 téléchargements au total.',
+      'Applications de quiz musical pour Android, iOS et Windows, développées avec Xamarin, avec plus de 150 000 téléchargements au total sur 3 plateformes.',
     badge: 'Application mobile',
     title: 'Application mobile',
     intro:
@@ -178,7 +178,7 @@ const fr: typeof en = {
     stack: 'Technologies',
     stackValue: 'Xamarin, MAUI, API REST',
     downloads: 'Téléchargements',
-    downloadsValue: 'Plus de 100 000 au total pour mes applications de quiz',
+    downloadsValue: 'Plus de 150 000 au total sur 3 plateformes',
     challenge:
       "Le projet consiste à transformer un parcours mobile compact en quelque chose de fiable : chargement rapide, hiérarchie de l'information lisible et actions adaptées au tactile, sur toutes les tailles d'écran.",
     result:

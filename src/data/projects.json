@@ -10,7 +10,7 @@
   },
   {
     "title": "Mobile App",
-    "description": "Music quiz apps on Android, iOS and Windows. 100,000+ downloads.",
+    "description": "Music quiz apps on Android, iOS and Windows. 150,000+ downloads.",
     "images": ["musicboss-africa.webp", "musicboss-francais.webp","musicboss-mjj.webp"],
     "tech": ["Xamarin", "Windows Phone", "REST API"],
     "platforms": ["apple-ios", "android"],
