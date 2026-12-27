@@ -161,3 +161,8 @@
 ::-webkit-scrollbar-thumb:hover {
   background-color: color-mix(in srgb, var(--color-accent), transparent 25%);
 }
+
+/* Le logo est blanc : en thème clair, on lui donne un fond de la couleur d'accent pour qu'il reste visible. */
+[data-theme$="-light"] .logo-circle {
+  background-color: var(--color-accent);
+}
