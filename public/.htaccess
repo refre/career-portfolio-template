@@ -24,3 +24,13 @@ RedirectMatch 404 (?i)(^|/)(Thumbs\.db|desktop\.ini|\.DS_Store|_vti_[a-z]+)(/|$)
 
 # Page 404 personnalisée
 ErrorDocument 404 /404.html
+
+# En-têtes de sécurité (ignorés sans erreur si mod_headers est absent)
+# Pas de Content-Security-Policy : les anciennes démos utilisent des scripts en ligne et des cartes externes.
+# Pas de HSTS pour l'instant : à ajouter après avoir validé les redirections en 301 (voir carte du tableau).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
