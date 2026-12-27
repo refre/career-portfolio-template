@@ -15,3 +15,9 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteCond %{SERVER_PORT} !^443$
 RewriteRule ^(.*)$ https://www.refre.be/$1 [R=302,L]
+
+# Sécurité : pas de listing du contenu des dossiers (erreur 403 à la place)
+Options -Indexes
+
+# Fichiers parasites d'anciens outils (Windows, FrontPage) : réponse 404
+RedirectMatch 404 (?i)(^|/)(Thumbs\.db|desktop\.ini|\.DS_Store|_vti_[a-z]+)(/|$)
