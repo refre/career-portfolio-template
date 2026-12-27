@@ -34,3 +34,13 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 </IfModule>
+
+# Anciens sites clients (démos) : à ne pas faire apparaître dans Google.
+# Ils restent accessibles par leur lien ; seul l'indexation est refusée.
+# Ne pas les bloquer dans robots.txt : Google ne verrait plus la consigne noindex.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(areotech|carrefourliege|cloudpix|daedalus|evolve|legendcars|schwarzline|tshouly|ztech)(/|$)" DEMO_NOINDEX=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=DEMO_NOINDEX
+</IfModule>
