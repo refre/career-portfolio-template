@@ -39,6 +39,11 @@ const navItems: NavItem[] = [
     icon: `mdi:message`,
   },
   {
+    label: "Blog",
+    href: "/blog",
+    icon: `mdi:text-box-outline`,
+  },
+  {
     label: "Mobile",
     href: "/mobile-project",
     icon: `mdi:cellphone`,
@@ -63,7 +68,7 @@ const getNavHref = (href: string) => {
 
 const isActive = (href: string) => {
   if (href.startsWith("/")) {
-    return currentPath === href || currentPath === `${href}/`;
+    return currentPath === href || currentPath.startsWith(`${href}/`);
   }
 
   return false;
