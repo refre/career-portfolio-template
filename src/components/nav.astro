@@ -300,6 +300,20 @@ const isActive = (href: string) => {
   const langWrapper = document.getElementById("lang-switch-wrapper");
 
   const maxScroll = 1000;
+
+  // Largeur minimale du menu une fois réduit : 820 px, ou plus si les libellés sont plus longs (français).
+  // Elle est calculée à partir de la largeur réelle des onglets, avec environ 20 px de marge de chaque côté.
+  let minWidth = 820;
+  function measureMinWidth() {
+    const items = nav?.querySelectorAll("li");
+    if (!items || items.length < 2) return;
+    const first = items[0].getBoundingClientRect();
+    const last = items[items.length - 1].getBoundingClientRect();
+    minWidth = Math.max(820, Math.ceil(last.right - first.left) + 40);
+  }
+  measureMinWidth();
+  window.addEventListener("resize", measureMinWidth);
+  document.fonts?.ready.then(measureMinWidth);
   let lastScrollY = window.scrollY;
   let rafId: number | null = null;
 
@@ -312,7 +326,6 @@ const isActive = (href: string) => {
       const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
       const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
 
-      const minWidth = 820;
       const maxWidth = window.innerWidth * 0.92;
       const currentWidth = maxWidth - (maxWidth - minWidth) * easeProgress;
 
