@@ -6,11 +6,12 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
 const defaultDescription =
   "Senior .NET and Blazor developer in Brussels (freelance). Business applications for public institutions and energy companies: WPF to Blazor, Keycloak, Azure.";
-const { title, description = defaultDescription, noindex = false } = Astro.props;
+const { title, description = defaultDescription, noindex = false, structuredData } = Astro.props;
 
 // URLs absolues pour Open Graph (site défini dans astro.config.mjs)
 const siteUrl = Astro.site ?? new URL('https://www.refre.be');
@@ -32,6 +33,10 @@ const defaultTheme = `${baseTheme}-dark`;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
+
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    )}
 
     <!-- Open Graph (LinkedIn, Facebook, WhatsApp...) -->
     <meta property="og:type" content="website" />

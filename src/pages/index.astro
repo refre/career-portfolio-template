@@ -31,9 +31,29 @@ if (isApiLive && BASE_URL) {
 }
 
 const { webpageTitle } = data;
+
+// Données structurées (schema.org) : aident Google à relier le nom, le métier et les profils.
+// Uniquement des informations déjà publiques sur le site ; pas d'e-mail ni de téléphone.
+const profileLinks = (localData.socials ?? [])
+  .map((s: { url: string }) => s.url)
+  .filter((url: string) => url.startsWith('https://'));
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://www.refre.be/#person',
+  name: localData.name,
+  url: 'https://www.refre.be/',
+  image: 'https://www.refre.be/og-image.png',
+  jobTitle: 'Senior .NET & Blazor Developer',
+  description: localData.intro,
+  address: { '@type': 'PostalAddress', addressLocality: 'Brussels', addressCountry: 'BE' },
+  knowsAbout: ['.NET', 'Blazor', 'C#', 'Keycloak', 'Azure', 'WPF', 'SQL Server'],
+  sameAs: profileLinks,
+};
 ---
 
-<Layout title={webpageTitle}>
+<Layout title={webpageTitle} structuredData={personSchema}>
   	<Nav />
 	<Home />
 	<Career />
