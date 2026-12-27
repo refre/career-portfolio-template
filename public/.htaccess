@@ -21,3 +21,6 @@ Options -Indexes
 
 # Fichiers parasites d'anciens outils (Windows, FrontPage) : réponse 404
 RedirectMatch 404 (?i)(^|/)(Thumbs\.db|desktop\.ini|\.DS_Store|_vti_[a-z]+)(/|$)
+
+# Page 404 personnalisée
+ErrorDocument 404 /404.html
