@@ -1,16 +1,22 @@
 ---
 import ProjectCard from './project-card.astro';
-import projectsData from '../data/projects.json';
+import { getLang } from '../i18n/index';
+import { useUi } from '../i18n/ui';
+import { getProjects } from '../i18n/data';
+
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).projects;
+const projectsData = getProjects(lang);
 ---
 
 <section id="projects" class="section-container overflow-hidden">
   <div class="container mx-auto">
     <div class="mb-16 project-header">
       <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
-          <span class="text-accent">/</span> Featured Projects
+          <span class="text-accent">/</span> {t.title}
         </h2>
       <p class="text-subtext font-body text-sm max-w-md">
-        A selection of professional work, published apps, and experimental prototypes.
+        {t.subtitle}
       </p>
     </div>
 

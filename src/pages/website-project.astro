@@ -2,67 +2,73 @@
 import { Icon } from 'astro-icon/components';
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/nav.astro";
+import { getLang, localePath } from "../i18n/index";
+import { useUi } from "../i18n/ui";
+
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).website;
+const home = localePath(lang, "/");
 
 const clientWebsites = [
   {
     title: "Daedalus",
-    description: "Showcase website for Daedalus Engineering presenting its expertise in engineering, consumable product design, radiochemistry, mold design and plastic injection, and high-precision machining.",
+    description: t.descriptions.daedalus,
     image: "/daedalus.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/daedalus/index.html",
   },
   {
     title: "CloudPix",
-    description: "Showcase website for CloudPix, specializing in aerial and semi-aerial photography services for businesses, municipalities, advertising, media, insurance, tourism, and private clients. Images are captured using helicopters, paramotors, drones, and hexacopters.",
+    description: t.descriptions.cloudpix,
     image: "/couldpix.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/cloudpix/index.html",
   },
   {
     title: "Schwarzline",
-    description: "Showcase website for Schwarzline, specializing in tires and vehicle maintenance services.",
+    description: t.descriptions.schwarzline,
     image: "/schwarzline.webp",
     tech: ["HTML", "CSS", "JavaScript","PHP"],
     link: "/schwarzline/index.html",
   },
   {
     title: "Tshouly",
-    description: "Showcase website for Tshouly Concept, a Belgian company specializing in talent development and coaching for individuals and businesses, with the slogan: “Luxury to Design Your Own Life.”",
+    description: t.descriptions.tshouly,
     image: "/tshouly.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/tshouly/index.html",
   },
   {
     title: "Legend Car",
-    description: "Showcase website for Legend Cars, specializing in luxury car rental services.",
+    description: t.descriptions.legendcar,
     image: "/legendcar.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/legendcars/index.html",
   },
   {
     title: "Carrefour",
-    description: "Website for Carrefour Express Puits-en-Sock, a neighborhood grocery store located in Liège.",
+    description: t.descriptions.carrefour,
     image: "/carrefour.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/carrefourliege/index.html",
   },
   {
     title: "Aerotech",
-    description: "Showcase website for Aerotech, a company specializing in engineering and consulting services for the civil and military aerospace industry.",
+    description: t.descriptions.aerotech,
     image: "/aerotech.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/areotech/index.html",
   },
   {
     title: "Evolve",
-    description: "Showcase website for Evolve, a company specializing in electromechanical engineering services.",
+    description: t.descriptions.evolve,
     image: "/evolve.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/evolve/index.html",
   },
   {
     title: "Ztech",
-    description: "Corporate website for Ztech Engineering, a multidisciplinary engineering and design consultancy firm.",
+    description: t.descriptions.ztech,
     image: "/ztech.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/ztech/index.html",
@@ -71,16 +77,16 @@ const clientWebsites = [
 ---
 
 <Layout
-  title="Website Project - Johnny Kamnang"
-  description="Showcase websites built for clients: engineering firms, aerial photography, a tire shop, a grocery store and more, in HTML, CSS and JavaScript."
+  title={t.metaTitle}
+  description={t.metaDescription}
 >
   <Nav />
 
   <section class="section-container min-h-screen pt-28 md:pt-36">
     <div class="container mx-auto">
-      <a href="/#projects" class="inline-flex items-center gap-2 text-sm text-accent hover:text-maintext transition-colors mb-10">
+      <a href={`${home}#projects`} class="inline-flex items-center gap-2 text-sm text-accent hover:text-maintext transition-colors mb-10">
         <Icon name="mdi:arrow-left" class="w-5 h-5" />
-        Back to projects
+        {useUi(lang).backToProjects}
       </a>
 
       <div class="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-center">
@@ -94,7 +100,7 @@ const clientWebsites = [
             </div>
             <img
               src="/websitecreation.webp"
-              alt="Website project preview"
+              alt={t.previewAlt}
               class="w-full aspect-video object-cover"
             />
           </div>
@@ -102,30 +108,30 @@ const clientWebsites = [
 
         <div class="space-y-8 order-1 lg:order-2 reveal-content" style="animation-delay: 100ms;">
           <div class="space-y-4">
-            <span class="text-accent text-xs uppercase tracking-widest font-bold">Published Website</span>
+            <span class="text-accent text-xs uppercase tracking-widest font-bold">{t.badge}</span>
             <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight">
-              Website showroom
+              {t.title}
             </h1>
             <p class="text-subtext font-body text-base md:text-lg leading-relaxed max-w-2xl">
-              An old-fashioned web project focused on performance, responsive presentation, and a clear technical portfolio experience, built with HTML, CSS, and JavaScript.
+              {t.intro}
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-accent/5 border border-accent/10 rounded-2xl p-5">
               <Icon name="mdi:web" class="w-7 h-7 text-accent mb-4" />
-              <h2 class="text-maintext font-heading font-bold mb-1">Platform</h2>
-              <p class="text-subtext text-sm">Responsive web</p>
+              <h2 class="text-maintext font-heading font-bold mb-1">{t.platform}</h2>
+              <p class="text-subtext text-sm">{t.platformValue}</p>
             </div>
             <div class="bg-accent/5 border border-accent/10 rounded-2xl p-5">
               <Icon name="mdi:lightning-bolt" class="w-7 h-7 text-accent mb-4" />
-              <h2 class="text-maintext font-heading font-bold mb-1">Stack</h2>
-              <p class="text-subtext text-sm">HTML, CSS, JS</p>
+              <h2 class="text-maintext font-heading font-bold mb-1">{t.stack}</h2>
+              <p class="text-subtext text-sm">{t.stackValue}</p>
             </div>
             <div class="bg-accent/5 border border-accent/10 rounded-2xl p-5">
               <Icon name="mdi:magnify" class="w-7 h-7 text-accent mb-4" />
-              <h2 class="text-maintext font-heading font-bold mb-1">Focus</h2>
-              <p class="text-subtext text-sm">SEO and speed</p>
+              <h2 class="text-maintext font-heading font-bold mb-1">{t.focus}</h2>
+              <p class="text-subtext text-sm">{t.focusValue}</p>
             </div>
           </div>
         </div>
@@ -134,19 +140,19 @@ const clientWebsites = [
       <div class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 reveal-content" style="animation-delay: 350ms;">
         <section class="space-y-4">
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext">
-            <span class="text-accent">/</span> Challenge
+            <span class="text-accent">/</span> {useUi(lang).challenge}
           </h2>
           <p class="text-subtext leading-relaxed">
-            The goal is to keep the site lightweight while presenting project information, identity, and calls to action without adding friction to the browsing experience.
+            {t.challenge}
           </p>
         </section>
 
         <section class="space-y-4">
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext">
-            <span class="text-accent">/</span> Result
+            <span class="text-accent">/</span> {useUi(lang).result}
           </h2>
           <p class="text-subtext leading-relaxed">
-            The page structure stays easy to extend, preserves the existing visual language, and gives each project a dedicated space beyond the one-page portfolio.
+            {t.result}
           </p>
         </section>
       </div>
@@ -154,10 +160,10 @@ const clientWebsites = [
       <section class="mt-20 reveal-content" style="animation-delay: 450ms;">
         <div class="mb-10">
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext mb-2">
-            <span class="text-accent">/</span> Client Websites
+            <span class="text-accent">/</span> {t.listTitle}
           </h2>
           <p class="text-subtext font-body text-sm max-w-md">
-            A selection of websites created for clients, each with room for context, stack, and a live link.
+            {t.listSubtitle}
           </p>
         </div>
 
@@ -168,7 +174,7 @@ const clientWebsites = [
                 <div class="absolute inset-0 bg-accent/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
                 <img
                   src={website.image}
-                  alt={`${website.title} website preview`}
+                  alt={`${website.title} ${t.preview}`}
                   loading="lazy"
                   decoding="async"
                   onerror="this.onerror=null;this.src='/placeholder.jpeg';"
@@ -184,7 +190,7 @@ const clientWebsites = [
               <div class="p-6 space-y-4">
                 <div class="flex justify-between items-start gap-4">
                   <div>
-                    <span class="text-accent text-[10px] uppercase tracking-widest font-bold">Client Website</span>
+                    <span class="text-accent text-[10px] uppercase tracking-widest font-bold">{t.cardBadge}</span>
                     <h3 class="text-xl font-heading font-bold text-maintext mt-1">{website.title}</h3>
                   </div>
                   <a
@@ -192,7 +198,7 @@ const clientWebsites = [
                     target="_blank"
                     rel="noopener noreferrer"
                     class="shrink-0 text-accent/75 hover:text-accent transition-colors"
-                    aria-label={`Open ${website.title} website`}
+                    aria-label={`${t.openSite} ${website.title}`}
                   >
                     <Icon name="mdi:open-in-new" class="w-6 h-6" />
                   </a>

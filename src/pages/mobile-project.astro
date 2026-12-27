@@ -2,23 +2,29 @@
 import { Icon } from 'astro-icon/components';
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/nav.astro";
+import { getLang, localePath } from "../i18n/index";
+import { useUi } from "../i18n/ui";
+
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).mobile;
+const home = localePath(lang, "/");
 
 const mobileApps = [
   {
     title: "MusicBoss Africa",
-    description: "Music trivia on African music, with goodies inside. More than 15,000 downloads.",
+    description: t.apps[0],
     image: "/musicboss-africa.webp",
     tech: ["Xamarin", "UWP", "REST API"],
   },
   {
     title: "Punchlines MJJ",
-    description: "Trivia on Michael Jackson, his music and lyrics, with goodies inside. More than 25,000 downloads.",
+    description: t.apps[1],
     image: "/musicboss-mjj.webp",
     tech: ["Xamarin", "UWP", "REST API"],
   },
   {
     title: "MusicBoss Francais",
-    description: "Music trivia on French music, with goodies inside. More than 35,000 downloads.",
+    description: t.apps[2],
     image: "/musicboss-francais.webp",
     tech: ["Xamarin", "UWP", "REST API"],
   },
@@ -26,45 +32,45 @@ const mobileApps = [
 ---
 
 <Layout
-  title="Mobile Project - Johnny Kamnang"
-  description="Music quiz apps for Android, iOS and Windows built with Xamarin, with more than 100,000 downloads in total."
+  title={t.metaTitle}
+  description={t.metaDescription}
 >
   <Nav />
 
   <section class="section-container min-h-screen pt-28 md:pt-36">
     <div class="container mx-auto">
-      <a href="/#projects" class="inline-flex items-center gap-2 text-sm text-accent hover:text-maintext transition-colors mb-10">
+      <a href={`${home}#projects`} class="inline-flex items-center gap-2 text-sm text-accent hover:text-maintext transition-colors mb-10">
         <Icon name="mdi:arrow-left" class="w-5 h-5" />
-        Back to projects
+        {useUi(lang).backToProjects}
       </a>
 
       <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
         <div class="space-y-8 reveal-content" style="animation-delay: 100ms;">
           <div class="space-y-4">
-            <span class="text-accent text-xs uppercase tracking-widest font-bold">Mobile Application</span>
+            <span class="text-accent text-xs uppercase tracking-widest font-bold">{t.badge}</span>
             <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight">
-              Mobile App
+              {t.title}
             </h1>
             <p class="text-subtext font-body text-base md:text-lg leading-relaxed max-w-2xl">
-              A performant mobile experience designed for iOS and Android, with clear flows, reliable API integration, and a polished interface that stays easy to use on small screens.
+              {t.intro}
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-accent/5 border border-accent/10 rounded-2xl p-5">
               <Icon name="mdi:cellphone" class="w-7 h-7 text-accent mb-4" />
-              <h2 class="text-maintext font-heading font-bold mb-1">Platform</h2>
-              <p class="text-subtext text-sm">iOS and Android</p>
+              <h2 class="text-maintext font-heading font-bold mb-1">{t.platform}</h2>
+              <p class="text-subtext text-sm">{t.platformValue}</p>
             </div>
             <div class="bg-accent/5 border border-accent/10 rounded-2xl p-5">
               <Icon name="mdi:code-braces" class="w-7 h-7 text-accent mb-4" />
-              <h2 class="text-maintext font-heading font-bold mb-1">Stack</h2>
-              <p class="text-subtext text-sm">Xamarin, MAUI, REST API</p>
+              <h2 class="text-maintext font-heading font-bold mb-1">{t.stack}</h2>
+              <p class="text-subtext text-sm">{t.stackValue}</p>
             </div>
             <div class="bg-accent/5 border border-accent/10 rounded-2xl p-5">
               <Icon name="mdi:download" class="w-7 h-7 text-accent mb-4" />
-              <h2 class="text-maintext font-heading font-bold mb-1">Downloads</h2>
-              <p class="text-subtext text-sm">100,000+ in total across my quiz apps</p>
+              <h2 class="text-maintext font-heading font-bold mb-1">{t.downloads}</h2>
+              <p class="text-subtext text-sm">{t.downloadsValue}</p>
             </div>
           </div>
         </div>
@@ -75,7 +81,7 @@ const mobileApps = [
             <div class="h-full rounded-[1.5rem] overflow-hidden bg-accent/5 border border-white/10">
               <img
                 src="/mobile.webp"
-                alt="Mobile project "
+                alt={t.previewAlt}
                 class="w-full h-full object-cover"
               />
             </div>
@@ -86,19 +92,19 @@ const mobileApps = [
       <div class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 reveal-content" style="animation-delay: 350ms;">
         <section class="space-y-4">
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext">
-            <span class="text-accent">/</span> Challenge
+            <span class="text-accent">/</span> {useUi(lang).challenge}
           </h2>
           <p class="text-subtext leading-relaxed">
-            The project centers on turning a compact mobile flow into something dependable: quick loading, readable information hierarchy, and touch-friendly actions across device sizes.
+            {t.challenge}
           </p>
         </section>
 
         <section class="space-y-4">
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext">
-            <span class="text-accent">/</span> Result
+            <span class="text-accent">/</span> {useUi(lang).result}
           </h2>
           <p class="text-subtext leading-relaxed">
-            The final direction emphasizes reusable UI patterns, stable navigation, and API-driven content that can scale without making the interface feel heavy.
+            {t.result}
           </p>
         </section>
       </div>
@@ -106,10 +112,10 @@ const mobileApps = [
       <section class="mt-20 reveal-content" style="animation-delay: 450ms;">
         <div class="mb-10">
           <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext mb-2">
-            <span class="text-accent">/</span> Mobile Applications
+            <span class="text-accent">/</span> {t.listTitle}
           </h2>
           <p class="text-subtext font-body text-sm max-w-md">
-            Three mobile projects built around focused music experiences.
+            {t.listSubtitle}
           </p>
         </div>
 
@@ -120,7 +126,7 @@ const mobileApps = [
                 <div class="absolute inset-0 bg-accent/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
                 <img
                   src={app.image}
-                  alt={`${app.title} screenshot`}
+                  alt={`${app.title} ${t.screenshot}`}
                   loading="lazy"
                   decoding="async"
                   onerror="this.onerror=null;this.src='/placeholder.jpeg';"
@@ -135,7 +141,7 @@ const mobileApps = [
 
               <div class="p-6 space-y-4">
                 <div>
-                  <span class="text-accent text-[10px] uppercase tracking-widest font-bold">Mobile App</span>
+                  <span class="text-accent text-[10px] uppercase tracking-widest font-bold">{t.cardBadge}</span>
                   <h3 class="text-xl font-heading font-bold text-maintext mt-1">{app.title}</h3>
                 </div>
 

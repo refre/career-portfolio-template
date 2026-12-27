@@ -1,6 +1,13 @@
 ---
 import { Icon } from 'astro-icon/components';
 import ThemeToggle from './theme-toggle.astro';
+import { getLang, localePath, switchPath } from '../i18n/index';
+import { useUi } from '../i18n/ui';
+
+interface NavProps {
+  hideLangSwitch?: boolean;
+}
+const { hideLangSwitch = false } = Astro.props as NavProps;
 interface NavItem {
   label: string;
   href: string;
@@ -9,22 +16,22 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    label: "Home",
+    label: "home",
     href: "#home",
     icon: `mdi:home`,
   },
   {
-    label: "Career",
+    label: "career",
     href: "#career",
     icon: `mdi:work`,
   },
   {
-    label: "Projects",
+    label: "projects",
     href: "#projects",
     icon: `mdi:computer`,
   },
   {
-    label: "Tech",
+    label: "tech",
     href: "#tech",
     icon: `mdi:code-tags`,
   },
@@ -34,41 +41,49 @@ const navItems: NavItem[] = [
   //   icon: `mdi:message`,
   // },
   {
-    label: "Contact",
+    label: "contact",
     href: "#contact",
     icon: `mdi:message`,
   },
   {
-    label: "Blog",
+    label: "blog",
     href: "/blog",
     icon: `mdi:text-box-outline`,
   },
   {
-    label: "Mobile",
+    label: "mobile",
     href: "/mobile-project",
     icon: `mdi:cellphone`,
   },
   {
-    label: "Website",
+    label: "website",
     href: "/website-project",
     icon: `mdi:web`,
   },
 ];
 
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang);
+const labels = t.nav as Record<string, string>;
+const otherLang = lang === "fr" ? "en" : "fr";
+const langHref = switchPath(Astro.url.pathname, otherLang);
+
 const currentPath = Astro.url.pathname;
-const isHomePage = currentPath === "/";
+const homePath = localePath(lang, "/");
+const isHomePage = currentPath === homePath || currentPath === homePath.replace(/\/$/, "");
 
 const getNavHref = (href: string) => {
-  if (href.startsWith("#") && !isHomePage) {
-    return `/${href}`;
+  if (href.startsWith("#")) {
+    return isHomePage ? href : `${homePath}${href}`;
   }
 
-  return href;
+  return localePath(lang, href);
 };
 
 const isActive = (href: string) => {
   if (href.startsWith("/")) {
-    return currentPath === href || currentPath.startsWith(`${href}/`);
+    const full = localePath(lang, href);
+    return currentPath === full || currentPath.startsWith(`${full}/`);
   }
 
   return false;
@@ -77,6 +92,20 @@ const isActive = (href: string) => {
 <div id="theme-toggle-wrapper" class="fixed top-4 right-4 z-50 md:top-4 md:right-4 reveal-content" style="animation-delay: 700ms;">
   <ThemeToggle />
 </div>
+
+{!hideLangSwitch && (
+  <div id="lang-switch-wrapper" class="fixed top-4 left-4 z-50 md:top-4 md:left-4 reveal-content" style="animation-delay: 700ms;">
+    <a
+      href={langHref}
+      hreflang={otherLang}
+      lang={otherLang}
+      aria-label={t.meta.switchLanguageLabel}
+      class="lang-switch inline-flex items-center rounded-full border border-accent/30 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/10 transition-colors"
+    >
+      {otherLang}
+    </a>
+  </div>
+)}
 
 <div class="flex justify-center w-full">
   <nav
@@ -104,8 +133,8 @@ const isActive = (href: string) => {
                     class="nav-icon w-full h-full text-accent/50 group-hover:text-accent transition-colors duration-300" 
                   />
                 </span>
-                <span class="hidden md:inline-block">{item.label}</span>
-                <span class="md:hidden text-xs">{item.label}</span>
+                <span class="hidden md:inline-block">{labels[item.label]}</span>
+                <span class="md:hidden text-xs">{labels[item.label]}</span>
               </a>
             </li>
           ))
@@ -230,12 +259,14 @@ const isActive = (href: string) => {
     }
 
     /* Hiding theme-toggle while scroling on mobile */
-    #theme-toggle-wrapper {
+    #theme-toggle-wrapper,
+    #lang-switch-wrapper {
       will-change: transform;
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
     /* Slide the button UP out of view */
-    #theme-toggle-wrapper.theme-hidden {
+    #theme-toggle-wrapper.theme-hidden,
+    #lang-switch-wrapper.theme-hidden {
       transform: translateY(-150%) !important;
     }
   }
@@ -266,6 +297,7 @@ const isActive = (href: string) => {
   //scroll morphing effect, changing width & border radius
   const nav = document.getElementById("main-nav");
   const themeWrapper = document.getElementById("theme-toggle-wrapper");
+  const langWrapper = document.getElementById("lang-switch-wrapper");
 
   const maxScroll = 1000;
   let lastScrollY = window.scrollY;
@@ -297,10 +329,12 @@ const isActive = (href: string) => {
         // Scrolling Down - Hide Nav & theme-toggle
         nav?.classList.add("nav-hidden");
         themeWrapper?.classList.add("theme-hidden");
+        langWrapper?.classList.add("theme-hidden");
       } else {
         // Scrolling Up - Show Nav & theme-toggle
         nav?.classList.remove("nav-hidden");
         themeWrapper?.classList.remove("theme-hidden");
+        langWrapper?.classList.remove("theme-hidden");
       }
     }
 

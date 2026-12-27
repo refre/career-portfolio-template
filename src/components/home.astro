@@ -1,6 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
-import localData from '../data/home.json';
+import { getLang } from '../i18n/index';
+import { useUi } from '../i18n/ui';
+import { getHome } from '../i18n/data';
+
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).home;
+const localData = getHome(lang);
 
 //Data Definitions
 interface Social {
@@ -37,13 +43,15 @@ if (isApiLive && BASE_URL) {
 }
 
 const { name, photoUrl, intro, introHtml, resumeUrl, socials } = data;
+// Chemin absolu : l'image doit aussi s'afficher sous /fr/
+const photoSrc = /^(\/|https?:)/.test(photoUrl) ? photoUrl : `/${photoUrl}`;
 ---
 
 <section id="home" class="flex flex-col items-center justify-center section-container md:pt-30 gap-1 min-h-[80vh] text-center">
   <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
     <div class="logo-circle balloon-float w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)]">
       <img 
-        src={photoUrl}
+        src={photoSrc}
         alt={name}
         onerror="this.onerror=null;this.src='/placeholder.jpeg';"
         class="w-full h-full object-cover scale-110" 
@@ -54,7 +62,7 @@ const { name, photoUrl, intro, introHtml, resumeUrl, socials } = data;
 
     <div class="reveal-content" style="animation-delay: 200ms;">
     <p class="font-body font-light text-gray leading-relaxed">
-      Hello, I'm
+      {t.hello}
     </p>
   </div>
 
@@ -85,7 +93,7 @@ const { name, photoUrl, intro, introHtml, resumeUrl, socials } = data;
     >
       <div class="flex flex-col items-center justify-center text-center">
         <span class="tracking-wide text-sm md:text-base font-medium transition-transform duration-300 md:translate-y-2 md:group-hover:translate-y-0">
-          View Resume
+          {t.resume}
         </span>
         
         <span class="text-[10px] text-subtext font-light whitespace-nowrap transition-all duration-300 
@@ -93,7 +101,7 @@ const { name, photoUrl, intro, introHtml, resumeUrl, socials } = data;
                      opacity-100 translate-y-0 
                      /* Desktop: Hidden until hover */
                      md:opacity-0 md:translate-y-1 md:group-hover:opacity-100 md:group-hover:translate-y-0">
-          Downloads PDF file
+          {t.resumeHint}
         </span>
       </div>
       

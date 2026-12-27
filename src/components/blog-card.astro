@@ -1,14 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import { getLang, localePath } from '../i18n/index';
+import { useUi } from '../i18n/ui';
 
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).blog;
 const { post } = Astro.props;
-const { title, date, cover, coverAlt, draft } = post.data;
-const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const { title, date, cover, coverAlt, draft, lang: postLang } = post.data;
+const dateLabel = date.toLocaleDateString(lang === 'fr' ? 'fr-BE' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+// Petite étiquette quand l'article n'est pas écrit dans la langue de la page
+const otherLanguage = postLang !== lang;
 ---
 
 <a
-  href={`/blog/${post.id}/`}
+  href={localePath(lang, `/blog/${post.id}/`)}
+  hreflang={postLang}
   class="group flex flex-col h-full bg-accent/5 border border-accent/10 rounded-2xl overflow-hidden hover:border-accent/40 transition-all duration-500"
 >
   <div class="aspect-video overflow-hidden relative bg-background/50 shrink-0">
@@ -27,13 +34,16 @@ const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'sho
       </div>
     )}
     {draft && (
-      <span class="absolute top-3 left-3 z-20 rounded-md bg-background px-2 py-1 text-[10px] uppercase tracking-widest font-bold text-accent border border-accent/20">Draft</span>
+      <span class="absolute top-3 left-3 z-20 rounded-md bg-background px-2 py-1 text-[10px] uppercase tracking-widest font-bold text-accent border border-accent/20">{t.draft}</span>
+    )}
+    {otherLanguage && (
+      <span class="absolute top-3 right-3 z-20 rounded-md bg-background px-2 py-1 text-[10px] uppercase tracking-widest font-bold text-accent border border-accent/20" title={useUi(postLang).blog.articleIn}>{postLang}</span>
     )}
   </div>
 
   <div class="p-6 flex flex-col gap-3 grow">
     <time datetime={date.toISOString()} class="text-accent text-[10px] uppercase tracking-widest font-bold">{dateLabel}</time>
-    <h2 class="text-lg md:text-xl font-heading font-bold text-maintext leading-snug line-clamp-3 break-words" title={title}>
+    <h2 class="text-lg md:text-xl font-heading font-bold text-maintext leading-snug line-clamp-3 break-words" title={title} lang={postLang}>
       {title}
     </h2>
   </div>

@@ -6,7 +6,12 @@ import Tech from "../components/tech.astro";
 import Projects from "../components/projects.astro";
 import Contact from "../components/contact.astro";
 import Career from "../components/career.astro";
-import localData from '../data/home.json';
+import { getLang, localePath } from '../i18n/index';
+import { useUi } from '../i18n/ui';
+import { getHome } from '../i18n/data';
+
+const lang = getLang(Astro.currentLocale);
+const localData = getHome(lang);
 
 interface ProfileData {
   webpageTitle: string;
@@ -43,9 +48,10 @@ const personSchema = {
   '@type': 'Person',
   '@id': 'https://www.refre.be/#person',
   name: localData.name,
-  url: 'https://www.refre.be/',
+  url: new URL(localePath(lang, '/'), 'https://www.refre.be').href,
   image: 'https://www.refre.be/og-image.png',
-  jobTitle: 'Senior .NET & Blazor Developer',
+  jobTitle: useUi(lang).meta.jobTitle,
+  inLanguage: lang,
   description: localData.intro,
   address: { '@type': 'PostalAddress', addressLocality: 'Brussels', addressCountry: 'BE' },
   knowsAbout: ['.NET', 'Blazor', 'C#', 'Keycloak', 'Azure', 'WPF', 'SQL Server'],

@@ -1,30 +1,41 @@
 ---
 import '../styles/global.css'
 import { SITE_CONFIG } from '../config.ts';
+import { getLang, htmlLocale, switchPath, type Lang } from '../i18n/index';
+import { useUi } from '../i18n/ui';
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown>;
+  /** Langue du contenu de la page (par défaut : langue de l'adresse) */
+  lang?: Lang;
+  /** Adresse canonique, si elle diffère de l'adresse affichée */
+  canonicalPath?: string;
+  /** false = pas de balises hreflang (page sans équivalent dans l'autre langue) */
+  alternates?: boolean;
 }
 
-const defaultDescription =
-  "Senior .NET and Blazor developer in Brussels (freelance). Business applications for public institutions and energy companies: WPF to Blazor, Keycloak, Azure.";
-const { title, description = defaultDescription, noindex = false, structuredData } = Astro.props;
+const { lang: langProp } = Astro.props;
+const lang: Lang = langProp ?? getLang(Astro.currentLocale);
+const m = useUi(lang).meta;
+const defaultDescription = m.defaultDescription;
+const { title, description = defaultDescription, noindex = false, structuredData, canonicalPath, alternates = true } = Astro.props;
 
 // URLs absolues pour Open Graph (site défini dans astro.config.mjs)
 const siteUrl = Astro.site ?? new URL('https://www.refre.be');
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const pageUrl = new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
+const altUrl = (to: Lang) => new URL(switchPath(Astro.url.pathname, to), siteUrl).href;
 const imageUrl = new URL('/og-image.png', siteUrl).href;
-const imageAlt = 'Johnny Kamnang, senior .NET and Blazor developer in Brussels';
+const imageAlt = m.imageAlt;
 
 const baseTheme = SITE_CONFIG.baseTheme;
 const defaultTheme = `${baseTheme}-dark`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,6 +44,13 @@ const defaultTheme = `${baseTheme}-dark`;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
+    {!noindex && alternates && (
+      <>
+        <link rel="alternate" hreflang="en" href={altUrl('en')} />
+        <link rel="alternate" hreflang="fr" href={altUrl('fr')} />
+        <link rel="alternate" hreflang="x-default" href={altUrl('en')} />
+      </>
+    )}
 
     {structuredData && (
       <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
@@ -41,7 +59,7 @@ const defaultTheme = `${baseTheme}-dark`;
     <!-- Open Graph (LinkedIn, Facebook, WhatsApp...) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Johnny Kamnang" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={htmlLocale[lang]} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
@@ -84,7 +102,7 @@ const defaultTheme = `${baseTheme}-dark`;
     <button
       id="to-top"
       class="fixed bottom-8 right-8 z-50 p-0 rounded-full bg-background border border-accent/10 shadow-2xl transition-all duration-500 translate-y-20 opacity-0 group flex items-center justify-center cursor-pointer"
-      aria-label="Back to top"
+      aria-label={m.backToTop}
     >
       <svg class="w-14 h-14 -rotate-90">
         <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="3" class="text-accent/5"></circle>

@@ -1,5 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { getLang, localePath } from '../i18n/index';
+import { useUi } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).projects;
 const { project } = Astro.props;
 
 const isSlider = project.images.length > 1;
@@ -13,11 +18,11 @@ const isExternalLink = project.link?.startsWith('http') || project.link?.startsW
     <div class={`w-full h-full relative ${isSlider ? 'image-slider' : ''}`}>
       {project.images.map((img: string, index: number) => (
         <img 
-          src={img}
+          src={/^(\/|https?:)/.test(img) ? img : `/${img}`}
           alt={`${project.title} screenshot ${index + 1}`}
           loading="lazy"
           decoding="async"
-          onerror="this.onerror=null;this.src='placeholder.jpeg';"
+          onerror="this.onerror=null;this.src='/placeholder.jpeg';"
           class={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110 ${index === 0 ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'}`}
         />
       ))}
@@ -39,11 +44,11 @@ const isExternalLink = project.link?.startsWith('http') || project.link?.startsW
         <h3 class="text-xl font-heading font-bold text-maintext mt-1">{project.title}</h3>
       </div>
       <a
-        href={project.link}
+        href={isExternalLink ? project.link : localePath(lang, project.link)}
         target={isExternalLink ? "_blank" : undefined}
         rel={isExternalLink ? "noopener noreferrer" : undefined}
         class="text-accent/75 hover:text-accent transition-colors"
-        aria-label={`Open ${project.title}`}
+        aria-label={`${t.open} ${project.title}`}
       >
         <Icon name="mdi:open-in-new" class="w-6 h-6" />
       </a>

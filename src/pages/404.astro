@@ -2,38 +2,44 @@
 import { Icon } from 'astro-icon/components';
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/nav.astro";
+import { ui } from '../i18n/ui';
+
+// Une seule page 404 pour tout le site : elle s'affiche dans les deux langues.
+const en = ui.en.notFound;
+const fr = ui.fr.notFound;
 ---
 
-<Layout
-  title="Page not found | Johnny Kamnang"
-  description="This page does not exist. Back to the portfolio of Johnny Kamnang, senior .NET and Blazor developer in Brussels."
-  noindex
->
-  <Nav />
+<Layout title={en.metaTitle} description={en.metaDescription} noindex>
+  <Nav hideLangSwitch />
 
   <section class="section-container min-h-screen pt-28 md:pt-36 flex items-center">
     <div class="container mx-auto">
       <div class="max-w-2xl space-y-6 reveal-content" style="animation-delay: 100ms;">
-        <span class="text-accent text-xs uppercase tracking-widest font-bold">Error 404</span>
+        <span class="text-accent text-xs uppercase tracking-widest font-bold">{en.badge}</span>
         <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight">
-          Page not found
+          {en.title}
         </h1>
-        <p class="text-subtext font-body text-base md:text-lg leading-relaxed">
-          The page you are looking for does not exist or has moved. You can go back to the home page or browse my work.
+        <p class="text-subtext font-body text-base md:text-lg leading-relaxed">{en.text}</p>
+        <p class="text-subtext font-body text-base md:text-lg leading-relaxed" lang="fr">
+          <strong class="text-maintext">{fr.title}.</strong> {fr.text}
         </p>
 
         <div class="flex flex-wrap gap-4 pt-2">
           <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-background font-bold hover:opacity-90 transition-opacity">
             <Icon name="mdi:home" class="w-5 h-5" />
-            Back to home
+            Home
+          </a>
+          <a href="/fr/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-accent/30 text-accent hover:bg-accent/10 transition-colors" lang="fr">
+            <Icon name="mdi:home" class="w-5 h-5" />
+            Accueil
           </a>
           <a href="/#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-accent/30 text-accent hover:bg-accent/10 transition-colors">
             <Icon name="mdi:folder-open" class="w-5 h-5" />
-            See my projects
+            Projects
           </a>
           <a href="/#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-accent/30 text-accent hover:bg-accent/10 transition-colors">
             <Icon name="mdi:email-outline" class="w-5 h-5" />
-            Contact me
+            Contact
           </a>
         </div>
       </div>

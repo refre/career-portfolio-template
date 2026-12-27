@@ -10,9 +10,22 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.refre.be',
   // base: '/',
+  // Anglais à la racine (/), français sous /fr/
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'fr'],
+    routing: { prefixDefaultLocale: false },
+  },
   vite: {
     plugins: [tailwindcss()]
   },
 
-  integrations: [icon(), sitemap()]
+  integrations: [
+    icon(),
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en-US', fr: 'fr-BE' } },
+      // La page 404 n'est pas dans le plan du site
+      filter: (page) => !page.includes('/404'),
+    }),
+  ]
 });

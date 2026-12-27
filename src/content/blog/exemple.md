@@ -1,6 +1,7 @@
 ---
 title: "Exemple d'article avec un titre volontairement très long pour vérifier qu'il reste lisible sur la carte, sur téléphone comme sur ordinateur"
 date: 2026-01-15
+lang: fr
 cover: ../../assets/blog/exemple.webp
 coverAlt: "Exemple de photo de couverture"
 description: "Article d'exemple : il sert de modèle pour importer les vrais articles et n'est pas publié."

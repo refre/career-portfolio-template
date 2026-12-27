@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Site web",
+    "description": "Une application web performante et optimisée pour le référencement, pour présenter des entreprises.",
+    "category": "Anciens sites web"
+  },
+  {
+    "title": "Application mobile",
+    "description": "Applications de quiz musical sur Android, iOS et Windows. Plus de 100 000 téléchargements.",
+    "category": "Projets personnels"
+  },
+  {
+    "title": "Application professionnelle",
+    "description": "Une application performante.",
+    "category": "Projets professionnels"
+  }
+]

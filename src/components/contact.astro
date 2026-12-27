@@ -1,6 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
 import localData from '../data/home.json';
+import { getLang } from '../i18n/index';
+import { useUi } from '../i18n/ui';
+
+const t = useUi(getLang(Astro.currentLocale)).contact;
 
 ---
 
@@ -9,10 +13,10 @@ import localData from '../data/home.json';
     <div class="space-y-12">
       <div class="contact-header opacity-0 mb-16">
         <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
-            <span class="text-accent">/</span> Contact Me
+            <span class="text-accent">/</span> {t.title}
           </h2>
         <p class="text-subtext font-body text-sm max-w-md">
-          Feel free to reach out. I'm always open to discussing new projects and opportunities.
+          {t.subtitle}
         </p>
       </div>
 
@@ -45,7 +49,7 @@ import localData from '../data/home.json';
             {localData.name} © 2026
           </p>
           <div class="flex items-center flex-wrap justify-center gap-3 text-subtext text-xs font-body order-1 md:order-2">
-            <span>Built using </span>
+            <span>{t.builtUsing}</span>
             <a 
               href="https://astro.build/themes/details/career-portfolio-data-driven-astro-ssg/" 
               target="_blank" 

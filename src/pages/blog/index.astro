@@ -5,28 +5,31 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/nav.astro";
 import BlogCard from "../../components/blog-card.astro";
 import home from "../../data/home.json";
+import { getLang } from "../../i18n/index";
+import { useUi } from "../../i18n/ui";
 
-// Les brouillons ne sont visibles qu'en local (npm run dev)
+const lang = getLang(Astro.currentLocale);
+const t = useUi(lang).blog;
+
+// Les brouillons ne sont visibles qu'en local (npm run dev).
+// Tous les articles sont listés dans les deux langues ; chacun est écrit dans sa propre langue.
 const posts = (await getCollection('blog', ({ data }) => !data.draft || import.meta.env.DEV))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const bloggerUrl = home.socials.find((s) => s.name === 'Blog')?.url ?? 'https://refre07.blogspot.com/';
 ---
 
-<Layout
-  title="Blog | Johnny Kamnang"
-  description="Articles by Johnny Kamnang, senior .NET and Blazor developer in Brussels: .NET, Blazor, Keycloak, Azure and software development."
->
+<Layout title={t.metaTitle} description={t.metaDescription}>
   <Nav />
 
   <section class="section-container min-h-screen pt-28 md:pt-36">
     <div class="container mx-auto">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal-content" style="animation-delay: 100ms;">
         <div class="space-y-3">
-          <span class="text-accent text-xs uppercase tracking-widest font-bold">Blog</span>
-          <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight">Articles</h1>
+          <span class="text-accent text-xs uppercase tracking-widest font-bold">{t.badge}</span>
+          <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight">{t.title}</h1>
           <p class="text-subtext font-body text-base md:text-lg max-w-2xl">
-            Notes and lessons learned from building business applications with .NET and Blazor.
+            {t.intro}
           </p>
         </div>
 
@@ -37,7 +40,7 @@ const bloggerUrl = home.socials.find((s) => s.name === 'Blog')?.url ?? 'https://
           class="inline-flex items-center gap-2 self-start md:self-auto px-5 py-3 rounded-xl border border-accent/30 text-accent hover:bg-accent/10 transition-colors"
         >
           <Icon name="mdi:blogger" class="w-5 h-5" />
-          Older articles on Blogger
+          {t.blogger}
           <Icon name="mdi:open-in-new" class="w-4 h-4" />
         </a>
       </div>
@@ -48,7 +51,7 @@ const bloggerUrl = home.socials.find((s) => s.name === 'Blog')?.url ?? 'https://
         </div>
       ) : (
         <p class="text-subtext reveal-content" style="animation-delay: 250ms;">
-          New articles are coming soon. In the meantime, you can read my older articles on Blogger.
+          {t.empty}
         </p>
       )}
     </div>

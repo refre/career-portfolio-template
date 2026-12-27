@@ -1,0 +1,56 @@
+[
+  {
+    "role": "Développeur logiciel senior",
+    "period": "Janv. 2025 - Présent",
+    "type": "Freelance à temps plein",
+    "description": "Conception et livraison de solutions logicielles d'interface de haute qualité pour un système de gestion de trains."
+  },
+  {
+    "role": "Développeur logiciel senior / Chef de projet",
+    "period": "Janv. 2024 - Déc. 2024",
+    "type": "Freelance à temps plein",
+    "description": "Modernisation du portail web d'ISTA : authentification et inscription des utilisateurs migrées vers Keycloak, portail reconstruit en Blazor avec une Clean Architecture sur .NET 8, et pipelines CI/CD migrés d'Azure DevOps vers GitLab, ArgoCD, JFrog et SonarQube sur Kubernetes."
+  },
+  {
+    "role": "Développeur logiciel senior / Chef de projet",
+    "period": "Janv. 2023 - Déc. 2023",
+    "type": "Freelance à temps plein",
+    "description": "Plateforme à grande échelle de gestion des carrières des professionnels de santé. Direction de l'équipe de développement, collaboration avec les parties prenantes pour définir les besoins et livraison dans les délais de solutions logicielles de qualité."
+  },
+  {
+    "role": "Développeur logiciel senior",
+    "period": "Janv. 2022 - Déc. 2022",
+    "type": "Freelance à temps plein",
+    "description": "Plateforme GreenTracking de gestion des certificats d'énergie renouvelable, en partenariat avec la gestion de programme pour définir la feuille de route du produit."
+  },
+  {
+    "role": "Développeur logiciel senior / Chef de projet",
+    "period": "Mai 2021 - Déc. 2021",
+    "type": "Freelance à temps plein",
+    "description": "Logiciel gouvernemental de gestion des carrières des indépendants. Direction de l'équipe logicielle pour améliorer la qualité et la livraison, en collaboration avec les parties prenantes pour définir les besoins et garantir des livraisons dans les délais."
+  },
+  {
+    "role": "Développeur logiciel senior",
+    "period": "Sept. 2020 - Mai 2021",
+    "type": "Salarié à temps plein",
+    "description": "Amélioration du logiciel qui pilote des machines de génération laser, en collaboration avec des équipes transverses pour définir les besoins et livrer dans les délais."
+  },
+  {
+    "role": "Développeur logiciel senior / Chef de projet",
+    "period": "Nov. 2011 - Août 2020",
+    "type": "Salarié à temps plein",
+    "description": "Conception et exploitation des logiciels de comptage et de facturation d'ISTA Belgique : la plateforme de gestion automatique des compteurs (AMM) pour compteurs d'eau et répartiteurs de frais de chauffage relevés par radio, en production en 8 mois contre environ 2 ans dans les autres pays ; la facturation EDI via Web API et fichiers ; l'intégration ERP–PDA pour les techniciens de terrain, que j'ai pilotée de bout en bout ; et la migration de l'ancien ERP vers la solution SAP du groupe."
+  },
+  {
+    "role": "Ingénieur logiciel / Chef de projet",
+    "period": "Avant 2011",
+    "type": "Salarié à temps plein",
+    "description": "Développement de l'interface et de la communication avec un synthétiseur pour des dispositifs médicaux, en collaboration avec des équipes transverses pour définir les besoins et livrer dans les délais des solutions logicielles de qualité."
+  },
+  {
+    "role": "Ingénieur support terrain",
+    "period": "Précédemment",
+    "type": "Salarié à temps plein",
+    "description": "Support et maintenance d'équipements de réseaux optiques, avec assistance technique aux clients et suivi des performances de l'infrastructure réseau."
+  }
+]

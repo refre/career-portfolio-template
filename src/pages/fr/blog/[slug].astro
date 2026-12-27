@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../blog/[slug].astro';
+
+// Mêmes articles que sous /blog/ : seul l'habillage du site (menu, boutons) change de langue.
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft || import.meta.env.DEV);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+---
+
+<Page {...Astro.props} />

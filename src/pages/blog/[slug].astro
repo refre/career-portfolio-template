@@ -4,6 +4,8 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/nav.astro";
+import { getLang, localePath } from "../../i18n/index";
+import { useUi } from "../../i18n/ui";
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft || import.meta.env.DEV);
@@ -11,19 +13,23 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, date, cover, coverAlt, description } = post.data;
+const uiLang = getLang(Astro.currentLocale);
+const t = useUi(uiLang).blog;
+const { title, date, cover, coverAlt, description, lang: postLang } = post.data;
+// L'article existe sous les deux préfixes (/blog/ et /fr/blog/) : l'adresse officielle est celle de sa langue.
+const canonicalPath = localePath(postLang, `/blog/${post.id}/`);
 const { Content } = await render(post);
-const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateLabel = date.toLocaleDateString(postLang === 'fr' ? 'fr-BE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<Layout title={`${title} | Johnny Kamnang`} description={description}>
+<Layout title={`${title} | Johnny Kamnang`} description={description} lang={postLang} canonicalPath={canonicalPath} alternates={false}>
   <Nav />
 
   <section class="section-container min-h-screen pt-28 md:pt-36">
-    <article class="container mx-auto max-w-3xl">
-      <a href="/blog/" class="inline-flex items-center gap-2 text-sm text-accent hover:text-maintext transition-colors mb-10">
+    <article class="container mx-auto max-w-3xl" lang={postLang}>
+      <a href={localePath(uiLang, "/blog/")} class="inline-flex items-center gap-2 text-sm text-accent hover:text-maintext transition-colors mb-10">
         <Icon name="mdi:arrow-left" class="w-5 h-5" />
-        Back to blog
+        {t.back}
       </a>
 
       <header class="space-y-4 mb-10 reveal-content" style="animation-delay: 100ms;">
