@@ -7,19 +7,19 @@ const mobileApps = [
   {
     title: "MusicBoss Africa",
     description: "Music trivia on African music, with goodies inside. More than 15,000 downloads.",
-    image: "/musicboss-africa.png",
+    image: "/musicboss-africa.webp",
     tech: ["Xamarin", "UWP", "REST API"],
   },
   {
     title: "Punchlines MJJ",
     description: "Trivia on Michael Jackson, his music and lyrics, with goodies inside. More than 25,000 downloads.",
-    image: "/musicboss-mjj.png",
+    image: "/musicboss-mjj.webp",
     tech: ["Xamarin", "UWP", "REST API"],
   },
   {
     title: "MusicBoss Francais",
     description: "Music trivia on French music, with goodies inside. More than 35,000 downloads.",
-    image: "/musicboss-francais.png",
+    image: "/musicboss-francais.webp",
     tech: ["Xamarin", "UWP", "REST API"],
   },
 ];
@@ -74,7 +74,7 @@ const mobileApps = [
           <div class="relative mx-auto w-full max-w-sm aspect-[9/16] rounded-[2rem] border border-accent/20 bg-background/70 p-3 shadow-2xl">
             <div class="h-full rounded-[1.5rem] overflow-hidden bg-accent/5 border border-white/10">
               <img
-                src="/mobile.png"
+                src="/mobile.webp"
                 alt="Mobile project "
                 class="w-full h-full object-cover"
               />
@@ -121,6 +121,8 @@ const mobileApps = [
                 <img
                   src={app.image}
                   alt={`${app.title} screenshot`}
+                  loading="lazy"
+                  decoding="async"
                   onerror="this.onerror=null;this.src='/placeholder.jpeg';"
                   class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 />

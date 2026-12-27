@@ -2,7 +2,7 @@
   {
     "title": "Awesome Website",
     "description": "A high-performance, SEO-optimized web application to showcase companies.",
-    "images": ["couldpix.png", "daedalus.png","sdtech.png","tshouly.png"],
+    "images": ["couldpix.webp", "daedalus.webp","sdtech.webp","tshouly.webp"],
     "tech": ["HTML", "JavaScript", "CSS", "PHP", "MySQL"],
     "platforms": ["web"],
     "link": "/website-project",
@@ -11,7 +11,7 @@
   {
     "title": "Mobile App",
     "description": "Music quiz apps on Android, iOS and Windows. 100,000+ downloads.",
-    "images": ["musicboss-africa.png", "musicboss-francais.png","musicboss-mjj.png"],
+    "images": ["musicboss-africa.webp", "musicboss-francais.webp","musicboss-mjj.webp"],
     "tech": ["Xamarin", "Windows Phone", "REST API"],
     "platforms": ["apple-ios", "android"],
     "link": "/mobile-project",
@@ -20,7 +20,7 @@
   {
     "title": "Professional application",
     "description": "A high-performance application.",
-    "images": ["codesourcelignes.jpg", "electronic.jpg"],
+    "images": ["codesourcelignes.webp", "electronic.webp"],
     "tech": ["C#", "Blazor", "SQL Server","WPF","Entity Framework","Azure","Docker","Kubernetes","ArgoCD","SonarQube"],
     "platforms": ["computer"],
     "link": "https://www.kajoble.com/",

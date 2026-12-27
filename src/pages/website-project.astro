@@ -7,63 +7,63 @@ const clientWebsites = [
   {
     title: "Daedalus",
     description: "Showcase website for Daedalus Engineering presenting its expertise in engineering, consumable product design, radiochemistry, mold design and plastic injection, and high-precision machining.",
-    image: "/daedalus.png",
+    image: "/daedalus.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/daedalus/index.html",
   },
   {
     title: "CloudPix",
     description: "Showcase website for CloudPix, specializing in aerial and semi-aerial photography services for businesses, municipalities, advertising, media, insurance, tourism, and private clients. Images are captured using helicopters, paramotors, drones, and hexacopters.",
-    image: "/couldpix.png",
+    image: "/couldpix.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/cloudpix/index.html",
   },
   {
     title: "Schwarzline",
     description: "Showcase website for Schwarzline, specializing in tires and vehicle maintenance services.",
-    image: "/schwarzline.png",
+    image: "/schwarzline.webp",
     tech: ["HTML", "CSS", "JavaScript","PHP"],
     link: "/schwarzline/index.html",
   },
   {
     title: "Tshouly",
     description: "Showcase website for Tshouly Concept, a Belgian company specializing in talent development and coaching for individuals and businesses, with the slogan: “Luxury to Design Your Own Life.”",
-    image: "/tshouly.png",
+    image: "/tshouly.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/tshouly/index.html",
   },
   {
     title: "Legend Car",
     description: "Showcase website for Legend Cars, specializing in luxury car rental services.",
-    image: "/legendcar.png",
+    image: "/legendcar.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/legendcars/index.html",
   },
   {
     title: "Carrefour",
     description: "Website for Carrefour Express Puits-en-Sock, a neighborhood grocery store located in Liège.",
-    image: "/carrefour.png",
+    image: "/carrefour.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/carrefourliege/index.html",
   },
   {
     title: "Aerotech",
     description: "Showcase website for Aerotech, a company specializing in engineering and consulting services for the civil and military aerospace industry.",
-    image: "/aerotech.png",
+    image: "/aerotech.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/areotech/index.html",
   },
   {
     title: "Evolve",
     description: "Showcase website for Evolve, a company specializing in electromechanical engineering services.",
-    image: "/evolve.png",
+    image: "/evolve.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/evolve/index.html",
   },
   {
     title: "Ztech",
     description: "Corporate website for Ztech Engineering, a multidisciplinary engineering and design consultancy firm.",
-    image: "/ztech.png",
+    image: "/ztech.webp",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "/ztech/index.html",
   },
@@ -93,7 +93,7 @@ const clientWebsites = [
               <span class="w-3 h-3 rounded-full bg-green-400/80"></span>
             </div>
             <img
-              src="/websitecreation.jpg"
+              src="/websitecreation.webp"
               alt="Website project preview"
               class="w-full aspect-video object-cover"
             />
@@ -169,6 +169,8 @@ const clientWebsites = [
                 <img
                   src={website.image}
                   alt={`${website.title} website preview`}
+                  loading="lazy"
+                  decoding="async"
                   onerror="this.onerror=null;this.src='/placeholder.jpeg';"
                   class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
